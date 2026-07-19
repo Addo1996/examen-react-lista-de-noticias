@@ -1,0 +1,225 @@
+@import url("https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap");
+
+/* ===============================
+   CONFIGURACIÓN GENERAL
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Libre Franklin", Arial, sans-serif;
+    background-color: #f7f5f0;
+    color: #1b1b1b;
+    line-height: 1.6;
+}
+
+/* ===============================
+   ENCABEZADO DEL PERIÓDICO
+================================ */
+
+.header {
+    background-color: #f7f5f0;
+    color: #111;
+    text-align: center;
+    padding: 30px 20px 22px;
+    border-top: 5px solid #111;
+    border-bottom: 3px double #111;
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 3.7rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+.header h1::after {
+    content: "Información clara, directa y actual";
+    display: block;
+    margin-top: 14px;
+    font-family: "Libre Franklin", Arial, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #555;
+}
+
+/* ===============================
+   CONTENEDOR DE NOTICIAS
+================================ */
+
+.lista-noticias {
+    width: 92%;
+    max-width: 1250px;
+    margin: 0 auto 50px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid #333;
+}
+
+/* ===============================
+   TARJETAS
+================================ */
+
+.card {
+    background-color: transparent;
+    padding: 25px;
+    border-right: 1px solid #b5b5b5;
+    border-bottom: 1px solid #b5b5b5;
+    transition: background-color 0.25s ease;
+}
+
+.card:nth-child(3n) {
+    border-right: none;
+}
+
+.card:hover {
+    background-color: #eeeae2;
+}
+
+/* ===============================
+   TÍTULOS
+================================ */
+
+.card h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.6rem;
+    line-height: 1.2;
+    margin-bottom: 15px;
+    color: #111;
+    text-transform: capitalize;
+}
+
+.card h2::before {
+    content: "Actualidad";
+    display: block;
+    margin-bottom: 10px;
+    font-family: "Libre Franklin", Arial, sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #9b1c1c;
+}
+
+/* ===============================
+   CONTENIDO
+================================ */
+
+.card p {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    color: #3f3f3f;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+/* ===============================
+   BOTÓN
+================================ */
+
+.card button {
+    background: transparent;
+    color: #111;
+    border: none;
+    border-bottom: 2px solid #9b1c1c;
+    padding: 5px 0;
+    font-family: "Libre Franklin", Arial, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.card button:hover {
+    color: #9b1c1c;
+    padding-left: 7px;
+}
+
+/* ===============================
+   MENSAJES DE ESTADO
+================================ */
+
+.mensaje-estado {
+    width: 90%;
+    margin: 60px auto;
+    text-align: center;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 2rem;
+}
+
+/* ===============================
+   TABLET
+================================ */
+
+@media (max-width: 900px) {
+    .header h1 {
+        font-size: 3rem;
+    }
+
+    .lista-noticias {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card:nth-child(3n) {
+        border-right: 1px solid #b5b5b5;
+    }
+
+    .card:nth-child(2n) {
+        border-right: none;
+    }
+}
+
+/* ===============================
+   CELULAR
+================================ */
+
+@media (max-width: 600px) {
+    .header {
+        padding: 25px 15px 18px;
+        margin-bottom: 20px;
+    }
+
+    .header h1 {
+        font-size: 2.25rem;
+        letter-spacing: -1px;
+    }
+
+    .header h1::after {
+        font-size: 0.58rem;
+        letter-spacing: 1.5px;
+    }
+
+    .lista-noticias {
+        width: 92%;
+        grid-template-columns: 1fr;
+        border-top: 2px solid #111;
+    }
+
+    .card,
+    .card:nth-child(2n),
+    .card:nth-child(3n) {
+        padding: 22px 5px;
+        border-right: none;
+        border-bottom: 1px solid #888;
+    }
+
+    .card h2 {
+        font-size: 1.55rem;
+    }
+
+    .card p {
+        font-size: 0.96rem;
+    }
+}
